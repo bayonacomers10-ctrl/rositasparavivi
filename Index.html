@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramo de Rosas para disculparse</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom right, #f8c8dc, #fcd0de); /* Fondo degradado suave */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .message-box {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 25px 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            z-index: 10;
+            margin-bottom: 30px;
+            max-width: 80%;
+        }
+
+        .message-box h1 {
+            color: #d31f5f; /* Rosa fuerte */
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .message-box p {
+            color: #555;
+            font-size: 1.5em;
+            line-height: 1.6;
+        }
+
+        /* Estilos para el ramo de rosas */
+        .bouquet-container {
+            position: relative;
+            width: 300px; /* Ancho del ramo */
+            height: 350px; /* Alto del ramo */
+            transform: scale(0.8); /* Ajustar tamaño del ramo */
+            animation: bounceIn 1.5s ease-out forwards;
+            opacity: 0;
+            z-index: 5;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.2); opacity: 0; }
+            60% { transform: scale(0.9); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 1; }
+        }
+
+
+        .rose {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(#ff007f, #8b004c); /* Degradado rosa oscuro */
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: floatRose 3s ease-in-out infinite alternate;
+        }
+
+        .petal {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            background: radial-gradient(#d31f5f, #7f1437); /* Degradado rosa */
+            border-radius: 50%;
+            transform-origin: bottom center;
+            opacity: 0.9;
+        }
+
+        /* Posicionamiento de las rosas individuales para formar el ramo */
+        .rose:nth-child(1) { top: 0; left: 50%; transform: translateX(-50%) rotate(5deg); animation-delay: 0s; }
+        .rose:nth-child(1) .petal:nth-child(1) { transform: rotate(-30deg) translate(15px, 0); }
+        .rose:nth-child(1) .petal:nth-child(2) { transform: rotate(30deg) translate(-15px, 0); }
+        .rose:nth-child(1) .petal:nth-child(3) { transform: rotate(90deg) translate(0, 15px); }
+
+        .rose:nth-child(2) { top: 70px; left: 10%; transform: rotate(-15deg); animation-delay: 0.5s; }
+        .rose:nth-child(2) .petal:nth-child(1) { transform: rotate(-20deg) translate(10px, 0); }
+        .rose:nth-child(2) .petal:nth-child(2) { transform: rotate(20deg) translate(-10px, 0); }
+
+        .rose:nth-child(3) { top: 70px; right: 10%; transform: rotate(15deg); animation-delay: 1s; }
+        .rose:nth-child(3) .petal:nth-child(1) { transform: rotate(-25deg) translate(12px, 0); }
+        .rose:nth-child(3) .petal:nth-child(2) { transform: rotate(25deg) translate(-12px, 0); }
+
+        .rose:nth-child(4) { top: 140px; left: 30%; transform: rotate(0deg); animation-delay: 0.2s; }
+        .rose:nth-child(4) .petal:nth-child(1) { transform: rotate(-10deg) translate(5px, 0); }
+        .rose:nth-child(4) .petal:nth-child(2) { transform: rotate(10deg) translate(-5px, 0); }
+
+        .rose:nth-child(5) { top: 180px; right: 20%; transform: rotate(-5deg); animation-delay: 0.7s; }
+        .rose:nth-child(5) .petal:nth-child(1) { transform: rotate(-18deg) translate(8px, 0); }
+        .rose:nth-child(5) .petal:nth-child(2) { transform: rotate(18deg) translate(-8px, 0); }
+
+        /* Animación para que las rosas floten ligeramente */
+        @keyframes floatRose {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* Tallo y hojas del ramo (simples) */
+        .stem {
+            position: absolute;
+            width: 15px;
+            height: 150px;
+            background-color: #4CAF50; /* Verde */
+            border-radius: 5px;
+            bottom: -50px; /* Desde abajo del ramo */
+            left: 50%;
+            transform: translateX(-50%) rotate(10deg);
+            z-index: 1;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            background-color: #6bb06b; /* Verde más claro */
+            border-radius: 0 50% 50% 0;
+            transform-origin: left center;
+            animation: swayLeaf 4s ease-in-out infinite alternate;
+        }
+
+        .leaf:nth-child(1) { bottom: -10px; left: 40%; transform: rotate(-20deg); animation-delay: 0s; }
+        .leaf:nth-child(2) { bottom: -25px; right: 40%; transform: rotate(30deg); animation-delay: 0.5s; }
+
+        @keyframes swayLeaf {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="message-box">
+        <h1>¡Hola!</h1>
+        <p>Disculpa, ya no vuelvo a subir esos memes 🥺</p>
+    </div>
+
+    <div class="bouquet-container">
+        <div class="rose">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+        </div>
+        <div class="rose">
+            <div class="petal"></div>
+            <div class="petal"></div>
+        </div>
+        <div class="rose">
+            <div class="petal"></div>
+            <div class="petal"></div>
+        </div>
+        <div class="rose">
+            <div class="petal"></div>
+            <div class="petal"></div>
+        </div>
+        <div class="rose">
+            <div class="petal"></div>
+            <div class="petal"></div>
+        </div>
+        
+        <div class="stem"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+    </div>
+</body>
+</html>
